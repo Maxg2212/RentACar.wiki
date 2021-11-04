@@ -1,0 +1,57 @@
+***
+![](https://i.imgur.com/9NtsTNP.png)
+***
+# Proyecto 2
+
+Ingeniería en Computadores
+
+Profesor: Luis Diego Noguera Mena
+
+Integrantes:
+
+Isaac Herrera Monge 2019160455
+
+Marcelo Truque Montero 2020426017
+
+Max Garro Mora 2020024210
+
+Michael Valverde Navarro 2020044189
+
+Grupo 1
+
+4/11/2021
+
+## Jira
+
+[Planificación y Administración del proyecto](https://dev.azure.com/isaacoun1000077/Proyecto%202%20Datos%202/_workitems/recentlyupdated/)
+
+## Descripción del problema
+
+El usuario quiere un programa donde él aporte un número de ciudades n y la aplicación genere un grafo con esa cantidad de ciudades. Las ciudades serán conectadas aleatoriamente entre sí y los pesos de dichas conexiones serán aleatorios. El usuario procederá a seleccionar dos ciudades, y el programa mediante un algoritmo backtracking deberá de encontrar el camino entre esas dos ciudades. El usuario debe ser capaz de observar el algoritmo tomar decisiones y eventualmente recorrer por completo el grafo. Una vez hecho esto se le indicará el tanque de menor capacidad que requiere para ir entre las ciudades seleccionadas. El objetivo principal es mostrar el tanque de menor capacidad requerido ya que el usuario desea alquilar un vehículo con esa capacidad para disminuir el costo de alquiler del vehículo.
+
+## Diagrama de Clases
+
+
+
+## Descripción de las Estructuras de Datos desarrolladas
+
+### Grafo
+
+Para la implementación del grafo se hicieron dos clases principales, la primera es la clase el nodo, la cual contiene un mapa que guarda las conexiones que tienen los nodos entre sí y el peso de cada una. Además el nodo contiene atributos como un ID para identificarlo a lo largo de los algoritmos, un camino que indica el camino que requiere una menor capacidad de tanque de gasolina y el valor de esa capacidad. Las funciones son prácticamente solo para modificar estas variables propias de cada nodo y añadir conexiones.
+
+El grafo por su parte es simplemente una lista de Nodos que tiene permite efectuar operaciones entre ellos. Lo primero que hace el constructor es generar un grafo aleatorio con conexiones aleatorias. Un nodo siempre conectará mínimo con un nodo, y tiene una probabilidad de 25% de conectar con otros nodos del grafo. El resto de funciones giran principalmente en la búsqueda del camino de menor capacidad de gasolina entre dos nodos, y en la interpretación de dicho camino. Entre estas funciones, algunas que cabe destacar serían la función que genera un archivo txt con el grafo representado bajo un formato definido por el grupo. El formato se puede observar en la siguiente imagen IMAGEN. Otras funciones son la que resetea el algoritmo para su uso repetidas veces, y las funciones para interpretar o enviar las respuestas correspondientes. La función de step se encarga de retornar paso por paso las decisiones que el algoritmo efectuó, para ello, el grafo tiene como variables adicionales la cantidad de pasos que efectuó el backtracking, y e pasó por el que va, que es el que va a utilizar la función step para encontrar el paso actual. Finalmente el grafo guarda un mapa que contiene los nombres aleatorios que cada nodo tiene de manera que cuando se solicite el nombre real (no el ID) de un nodo este podrá aportarse simplemente indicando cuál nodo se está buscando. 
+
+
+
+## Descripción de los algoritmos utilizados
+
+1. Backtracking
+
+El algoritmo de backtracking se implementó para analizar el grafo a profundidad por un camino intentando llegar al nodo destino. Si eventualmente se topa con nodos que ya visitó o que están dentro del camino actual de búsqueda, ignora a estos y continua por el siguiente camino disponible. Si no encuentra el nodo buscado se devolverá y continuará su búsqueda a profundidad. Conforme avanza el algoritmo va tomando el valor tanque de mayor capacidad que requiere para moverse a un nodo, de esta manera se asegura que al llegar al destino el tanque será viable para atravesar todos los nodos propuestos en el camino. Finalmente si encuentras el nodo destino evaluará si el camino encontrado es viable (requiere menor capacidad del tanque de gasolina), o no. Este proceso se repite para todos los nodos hasta asegurarse de haber recorrido el grafo por completo. 
+
+
+2. Algoritmo construir el grafo
+Para construir un grafo aleatorio simplemente se debe de conocer el tamaño deseado de este. Con esto el grafo va a generarse automáticamente y generar conexiones y pesos automáticamente. La generación asegura que el 100% de los nodos tenga al menos una conexión, el resto de conexiones tienen una probabilidad el 25% de suceder. Si un nodo acepta la conexión con otro, se generará un peso aleatorio entre 1 y 25 para asignarle a la conexión. 
+
+## Problemas encontrados 
+* Para le implementación del backtracking, principalmente se tuvo dificultad en el planteamiento de el recorrido del grafo, y la recursividad del algoritmo en sí. Observando mediante el debugger el funcionamiento paulatino del algoritmo y añadiendo pruebas adicionale se logró lentamente efectuar este proceso.
