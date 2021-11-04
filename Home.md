@@ -51,6 +51,7 @@ El algoritmo de backtracking se implementó para analizar el grafo a profundidad
 
 
 2. Algoritmo construir el grafo
+
 Para construir un grafo aleatorio simplemente se debe de conocer el tamaño deseado de este. Con esto el grafo va a generarse automáticamente y generar conexiones y pesos automáticamente. La generación asegura que el 100% de los nodos tenga al menos una conexión, el resto de conexiones tienen una probabilidad el 25% de suceder. Si un nodo acepta la conexión con otro, se generará un peso aleatorio entre 1 y 25 para asignarle a la conexión. 
 
 ## Problemas encontrados 
