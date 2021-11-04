@@ -39,7 +39,7 @@ El usuario quiere un programa donde él aporte un número de ciudades n y la apl
 
 Para la implementación del grafo se hicieron dos clases principales, la primera es la clase el nodo, la cual contiene un mapa que guarda las conexiones que tienen los nodos entre sí y el peso de cada una. Además el nodo contiene atributos como un ID para identificarlo a lo largo de los algoritmos, un camino que indica el camino que requiere una menor capacidad de tanque de gasolina y el valor de esa capacidad. Las funciones son prácticamente solo para modificar estas variables propias de cada nodo y añadir conexiones.
 
-![Imagen estructura del nodo](https://postimg.cc/TyPvXwvW)
+![Imagen estructura del nodo](https://i.imgur.com/vkLNWU3.png)
 
 Las funciones se encargan de modificar y obtener los datos, cuando uno desea conectar dos nodos entre sí, se añade en el mapa el el ID del nodo al que se desee conectar como key y como value el peso de la conexión, el id se sete una sola vez cuando se construye.
 
