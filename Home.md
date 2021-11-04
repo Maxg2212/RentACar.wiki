@@ -44,7 +44,9 @@ Para la implementación del grafo se hicieron dos clases principales, la primera
 Las funciones se encargan de modificar y obtener los datos, cuando uno desea conectar dos nodos entre sí, se añade en el mapa el el ID del nodo al que se desee conectar como key y como value el peso de la conexión, el id se sete una sola vez cuando se construye.
 
 El grafo por su parte es simplemente una lista de Nodos que tiene permite efectuar operaciones entre ellos. Lo primero que hace el constructor es generar un grafo aleatorio con conexiones aleatorias. Un nodo siempre conectará mínimo con un nodo, y tiene una probabilidad de 25% de conectar con otros nodos del grafo. 
-![Generación automática de conexiones](https://postimg.cc/t11yxTvG)
+
+![Generación automática de conexiones](https://ibb.co/VSmpz52)
+
 En esta imagen se verifica que para la primera evaluación conecte siempre con al menos un nodo. Si el grafo ya está conectado, se puede ver en las siguientes condiciones que primero revisará que la conexión sea única y que no exista la posibilidad de conectar consigo mismo. Finalmente si no cumple con ninguna de las condiciones anteriores, entonces determinará un número del 1-4 y si es igual a 1 (25% de probabilidad) conectará con el nodo de lo contrario lo ignora
 
 El resto de funciones giran principalmente en la búsqueda del camino de menor capacidad de gasolina entre dos nodos, y en la interpretación de dicho camino. Entre estas funciones, algunas que cabe destacar serían la función que genera un archivo txt con el grafo representado bajo un formato definido por el grupo. El formato en el siguiente ejemplo, donde reporta su nodo conexión y el peso de la conexión:
