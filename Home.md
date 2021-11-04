@@ -21,7 +21,7 @@ Grupo 1
 
 4/11/2021
 
-## Jira
+## Azure
 
 [Planificación y Administración del proyecto](https://dev.azure.com/isaacoun1000077/Proyecto%202%20Datos%202/_workitems/recentlyupdated/)
 
@@ -45,7 +45,7 @@ Las funciones se encargan de modificar y obtener los datos, cuando uno desea con
 
 El grafo por su parte es simplemente una lista de Nodos que tiene permite efectuar operaciones entre ellos. Lo primero que hace el constructor es generar un grafo aleatorio con conexiones aleatorias. Un nodo siempre conectará mínimo con un nodo, y tiene una probabilidad de 25% de conectar con otros nodos del grafo. 
 
-![Generación automática de conexiones](https://ibb.co/VSmpz52)
+![Generación automática de conexiones](https://imgur.com/BuVtgaC)
 
 En esta imagen se verifica que para la primera evaluación conecte siempre con al menos un nodo. Si el grafo ya está conectado, se puede ver en las siguientes condiciones que primero revisará que la conexión sea única y que no exista la posibilidad de conectar consigo mismo. Finalmente si no cumple con ninguna de las condiciones anteriores, entonces determinará un número del 1-4 y si es igual a 1 (25% de probabilidad) conectará con el nodo de lo contrario lo ignora
 
