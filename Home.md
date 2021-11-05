@@ -30,7 +30,7 @@ Grupo 1
 El usuario quiere un programa donde él aporte un número de ciudades n y la aplicación genere un grafo con esa cantidad de ciudades. Las ciudades serán conectadas aleatoriamente entre sí y los pesos de dichas conexiones serán aleatorios. El usuario procederá a seleccionar dos ciudades, y el programa mediante un algoritmo backtracking deberá de encontrar el camino entre esas dos ciudades. El usuario debe ser capaz de observar el algoritmo tomar decisiones y eventualmente recorrer por completo el grafo. Una vez hecho esto se le indicará el tanque de menor capacidad que requiere para ir entre las ciudades seleccionadas. El objetivo principal es mostrar el tanque de menor capacidad requerido ya que el usuario desea alquilar un vehículo con esa capacidad para disminuir el costo de alquiler del vehículo.
 
 ## Diagrama de Clases
-
+![](https://github.com/Maxg2212/RentACar/blob/master/Diagram_RentaCar.png)
 
 
 ## Descripción de las Estructuras de Datos desarrolladas
