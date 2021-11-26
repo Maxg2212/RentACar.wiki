@@ -27,54 +27,46 @@ Grupo 1
 
 ## Descripción del problema
 
-El usuario quiere un programa donde él aporte un número de ciudades n y la aplicación genere un grafo con esa cantidad de ciudades. Las ciudades serán conectadas aleatoriamente entre sí y los pesos de dichas conexiones serán aleatorios. El usuario procederá a seleccionar dos ciudades, y el programa mediante un algoritmo backtracking deberá de encontrar el camino entre esas dos ciudades. El usuario debe ser capaz de observar el algoritmo tomar decisiones y eventualmente recorrer por completo el grafo. Una vez hecho esto se le indicará el tanque de menor capacidad que requiere para ir entre las ciudades seleccionadas. El objetivo principal es mostrar el tanque de menor capacidad requerido ya que el usuario desea alquilar un vehículo con esa capacidad para disminuir el costo de alquiler del vehículo.
+Se desea hacer una aplicación que sea capaz de mantener galerías de imágenes para usuarios. La interfaz da la posibilidad de navegar entre galerías, imágenes y ver la metadata de cada imágen. Se debe de crear una base de datos que almacena información acerca de los usuarios y también acerca de la metadata de las imágenes, la misma debe implementarse utilizando la plataforma Mongo. Las imágenes en sí se deben de almacenar en discos virtuales, que serán implementados mediante carpetas. También cabe añadir que las imágenes se deben de comprimir utilizando el algoritmo de Huffman y eventualmente se descomprime con el mismo algoritmo. Los discos virtuales funcionan como RAID 5 por lo que tienen manera de recomponerse a fallos, y cumple con funciones de XOR. 
+
 
 ## Diagrama de Clases
-![](https://github.com/Maxg2212/RentACar/blob/master/Diagram_RentaCar.png)
+
 
 
 ## Descripción de las Estructuras de Datos desarrolladas
 
-### Grafo
+### Listas
 
-Para la implementación del grafo se hicieron dos clases principales, la primera es la clase el nodo, la cual contiene un mapa que guarda las conexiones que tienen los nodos entre sí y el peso de cada una. Además el nodo contiene atributos como un ID para identificarlo a lo largo de los algoritmos, un camino que indica el camino que requiere una menor capacidad de tanque de gasolina y el valor de esa capacidad. Las funciones son prácticamente solo para modificar estas variables propias de cada nodo y añadir conexiones.
+Las listas fueron implementadas principalmente mediante vectores. Se implementaron para diferentes usos y precisamente se modificó su dinámica para adecuarla al contexto de utilización. Entre los diferentes contextos en que se implementaron se encuentran, guardar fracciones de documentos, guardar las particiones de las imágenes momentáneamente, para manejar los identificadores de las imágenes, entre otros. A continuación se muestran algunas de las formas en que se implementaron las listas.
 
-![Imagen estructura del nodo](https://i.imgur.com/vkLNWU3.png)
+### Árbol binario
 
-Las funciones se encargan de modificar y obtener los datos, cuando uno desea conectar dos nodos entre sí, se añade en el mapa el el ID del nodo al que se desee conectar como key y como value el peso de la conexión, el id se sete una sola vez cuando se construye.
+El árbol binario se tuvo que implementar ya que el algoritmo de compresión de Huffmann requiere de la construcción de un árbol del cuál eventualmente se deriva el diccionario para descomprimir el archivo en el futuro. A continuación se demuestra cómo se generó el diccionario en base a dicho árbol binario, donde los bits corresponden a 1 si se trasladó al nodo derecho y 0 si se trasladó al nodo izquierdo. Eventualmente de aquí surge el diccionario. Convenientemente se eligió un formato de imagenes que tiene la cantidad de caracteres limitada, lo que implica que los arboles no serán de gran tamaño reduciendo en tiempo de ejecución. 
 
-El grafo por su parte es simplemente una lista de Nodos que tiene permite efectuar operaciones entre ellos. Lo primero que hace el constructor es generar un grafo aleatorio con conexiones aleatorias. Un nodo siempre conectará mínimo con un nodo, y tiene una probabilidad de 25% de conectar con otros nodos del grafo. 
+### Mapas/Diccionarios
 
-![Generación automática de conexiones](https://i.imgur.com/BuVtgaC.png)
+Eventualmente se implementaron diccionarios para diferentes usos; primeramente para almacenamiento de información y posteriormente para la creación del diccionario que descomprime una cadena de bits a la cual se le aplicó compresión de Huffman. Inicialmente se implementaron mediante la bibiloteca que ofrece C++ de mapas. Sin embargo esto reflejó un gran problema, y es que una vez se terminaba la ejecución se perdía el mapa y con el toda la información necesaria para el funcionamiento deseado de la aplicación. Por ello se optó por implementar el mapa de una manera menos intuitiva, pero que resuelve este problema. Se generaron archivos de texto con un formato dado para manipular los datos que en él se escriban, de manera muy similar a cómo funciona JSON. De hecho, aunque se consideró utilizar alguna biblioteca que permitiera el uso de JSON se optó por definir el formato propio. Se utilizaron dos formatos, el primero (para el diccionario) utiliza caracter:cadena de bits y separa sus pares de objetos mediante slashes. El segundo formato es un poco menos elaborado pero más flexible ya que no está pensada estrictamente para descompresión. En sí consiste en escribir en cada línea diferente un key y un value, si el value comienza con llaves, indica que al key le corresponde una lista. Los ejemplos se pueden observar en las siguientes imagenes.
 
-En esta imagen se verifica que para la primera evaluación conecte siempre con al menos un nodo. Si el grafo ya está conectado, se puede ver en las siguientes condiciones que primero revisará que la conexión sea única y que no exista la posibilidad de conectar consigo mismo. Finalmente si no cumple con ninguna de las condiciones anteriores, entonces determinará un número del 1-4 y si es igual a 1 (25% de probabilidad) conectará con el nodo de lo contrario lo ignora
+### Discos Virtuales
 
-El resto de funciones giran principalmente en la búsqueda del camino de menor capacidad de gasolina entre dos nodos, y en la interpretación de dicho camino. Entre estas funciones, algunas que cabe destacar serían la función que genera un archivo txt con el grafo representado bajo un formato definido por el grupo. El formato en el siguiente ejemplo, donde reporta su nodo conexión y el peso de la conexión:
-
-* 1(2:12,3:12)
-* 2(1:12,3:11)
-* 3(1:12,2:11,4:3)
-* 4(3:3)
-
-
-Otras funciones son la que resetea el algoritmo para su uso repetidas veces, y las funciones para interpretar o enviar las respuestas correspondientes. La función de step se encarga de retornar paso por paso las decisiones que el algoritmo efectuó, para ello, el grafo tiene como variables adicionales la cantidad de pasos que efectuó el backtracking, y e pasó por el que va, que es el que va a utilizar la función step para encontrar el paso actual. Finalmente el grafo guarda un mapa que contiene los nombres aleatorios que cada nodo tiene de manera que cuando se solicite el nombre real (no el ID) de un nodo este podrá aportarse simplemente indicando cuál nodo se está buscando. 
-
+Los discos virtuales la idea es que sean capaces de simulas unidades de almacenamiento físico y su estructura, debe de contar con las funciones que cuenta normalmente una unidad de almacenamiento físico tal y como la capacidad de reponerse ante cualquier pérdida o fallo, se distribuirá la información según el tipo RAID 5 y esto incluye paridad distribuida para reponerse de daños. 
 
 
 ## Descripción de los algoritmos utilizados
 
-1. Backtracking
+1. Compresión
 
-El algoritmo de backtracking se implementó para analizar el grafo a profundidad por un camino intentando llegar al nodo destino. Si eventualmente se topa con nodos que ya visitó o que están dentro del camino actual de búsqueda, ignora a estos y continua por el siguiente camino disponible. Si no encuentra el nodo buscado se devolverá y continuará su búsqueda a profundidad. Conforme avanza el algoritmo va tomando el valor tanque de mayor capacidad que requiere para moverse a un nodo, de esta manera se asegura que al llegar al destino el tanque será viable para atravesar todos los nodos propuestos en el camino. Finalmente si encuentras el nodo destino evaluará si el camino encontrado es viable (requiere menor capacidad del tanque de gasolina), o no. Este proceso se repite para todos los nodos hasta asegurarse de haber recorrido el grafo por completo. Cada decisión que toma se modifica un string que contiene el log de todas las decisiones tomadas por el algoritmo.
+Para la compresión se utilizó el algoritmo de Huffman. Esto implica primero se debe de hacer un conteo de la cantidad de caracteres que tiene una imagen, se ordenan de menor a mayor y se genera el árbol uniendo siempre los nodos a los que le corresponde una menor probabilidad(estas se suman conforme se unen dos nodos). Una vez finalizado el árbol, se monta el diccionario y se comprime los caracteres buscando el valor comprimido de cada caracter. Para la descompresión simplemente se toma el árbol y se va recorriendo mediante la cadena de unos y ceros hasta llegar a un nodo hoja que eventualmente se traduce en un carácter.
 
+2. Estructuración Discos Virtuales
 
-2. Algoritmo construir el grafo
+Para la estructuración de las imagenes en sus discos correspondientes, primero se comprimió la imagen y después se divide en tres partes. Estas tres partes se distribuirán en tres de los cuatro discos, uno de los discos tendrá el bloque de paridad. El algoritmo tiene registro de en cual de los cuatro discos disponibles se encuentra el bloque de paridad aplicando paridad par en cada posición. Este bloque simplemente sirve como reconstrucción de datos, lo cual implica que en caso de que se pierda un disco, mediante la operación XOR se puede reconstruir el archivo original.
 
-Para construir un grafo aleatorio simplemente se debe de conocer el tamaño deseado de este, este tamaño no debe de exceder los 17 nodos. Como se puede observar en la imagen adjunta, el grafo con 16 nodos y todas las conexiones puede estudiarse y analizarse, sin embargo aglomera la pantalla un poco y para mantener una estética relativamente agradable se decidió mantener un límite de 16 nodos.
+3. XOR y Paridad 
 
-![](https://i.imgur.com/7fHU8eD.jpg)
+El XOR es un algoritmo simple que compara las posiciones de dos o más strings. Si las posiciones son iguales se coloca un 0, si son diferentes se coloca un 1. Adelante se muestra la implementación, para este caso solo funciona para comparar dos strings, sin embargo devuelve el resultado de la comparación por lo que si se desea comparar tres, se compara dicho resultado con el tercer string.
 
-Dado el tamaño el grafo va a generarse automáticamente y generar conexiones y pesos automáticamente. La generación asegura que el 100% de los nodos tenga al menos una conexión, el resto de conexiones tienen una probabilidad el 25% de suceder. Si un nodo acepta la conexión con otro, se generará un peso aleatorio entre 1 y 25 para asignarle a la conexión.
 
 ## Problemas encontrados 
-* Para le implementación del backtracking, principalmente se tuvo dificultad en el planteamiento de el recorrido del grafo, y la recursividad del algoritmo en sí. Observando mediante el debugger el funcionamiento paulatino del algoritmo y añadiendo pruebas adicionales se logró lentamente efectuar este proceso.
+* Para el server, permite solo una instanciación de la clase, lo cual complica el manejo del servidor cuando trata con diferentes ventanas emergentes que requieren de diferentes instancias.
